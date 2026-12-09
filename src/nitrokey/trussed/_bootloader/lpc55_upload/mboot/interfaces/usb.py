@@ -39,7 +39,7 @@ class MbootUSBInterface(MbootBulkProtocol):
     """USB interface."""
 
     identifier = "usb"
-    device: UsbDevice
+    device: UsbDevice  # ty: ignore[incompatible-mutable-override]
     usb_devices = USB_DEVICES
 
     def __init__(self, device: UsbDevice) -> None:

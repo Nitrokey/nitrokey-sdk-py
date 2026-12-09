@@ -970,7 +970,7 @@ class SecretsApp:
         ]
         raw_res = self._send_receive(Instruction.Validate, structure=structure)
         resd: tlv8.EntryList = tlv8.decode(raw_res)
-        return resd.data  # type: ignore[return-value]  # ty: ignore[invalid-return-type]
+        return resd.data  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
 
     def select(self) -> SelectResponse:
         """

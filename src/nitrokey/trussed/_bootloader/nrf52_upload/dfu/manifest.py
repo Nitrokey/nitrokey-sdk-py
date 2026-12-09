@@ -96,7 +96,7 @@ class ManifestGenerator:
             elif key == HexType.SOFTDEVICE:
                 self.manifest.softdevice = _firmware
             elif key == HexType.SD_BL:
-                self.manifest.softdevice_bootloader = _firmware
+                self.manifest.softdevice_bootloader = _firmware  # ty: ignore[invalid-assignment]
             else:
                 raise NotImplementedError(
                     "Support for firmware type {0} not implemented yet.".format(key)

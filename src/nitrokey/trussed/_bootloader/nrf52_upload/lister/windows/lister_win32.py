@@ -172,7 +172,7 @@ def get_serial_serial_no(
         winreg.CloseKey(device_hkey)
 
         if (
-            queried_container_id.lower() == str(wanted_GUID).lower()  # type: ignore[union-attr]  # ty: ignore[unresolved-attribute]
+            queried_container_id.lower() == str(wanted_GUID).lower()  # type: ignore[union-attr]  # ty: ignore[missing-union-attribute]
             and queried_address == device_address.value
         ):
             winreg.CloseKey(vendor_product_hkey)

@@ -13,11 +13,11 @@ import re
 import time
 import typing
 from abc import ABC, abstractmethod
-from collections.abc import Set
+from collections.abc import Generator, Set
 from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError
 from io import BytesIO
-from typing import Any, Callable, Iterator, List, Optional, Tuple, Union
+from typing import Any, Callable, List, Optional, Tuple, Union
 
 from nitrokey._helpers import Retries
 from nitrokey.trussed import TimeoutException, TrussedBase, Version
@@ -218,17 +218,17 @@ class UpdateUi(ABC):
 
     @abstractmethod
     @contextmanager
-    def download_progress_bar(self, desc: str) -> Iterator[Callable[[int, int], None]]:
+    def download_progress_bar(self, desc: str) -> Generator[Callable[[int, int], None]]:
         pass
 
     @abstractmethod
     @contextmanager
-    def update_progress_bar(self) -> Iterator[Callable[[int, int], None]]:
+    def update_progress_bar(self) -> Generator[Callable[[int, int], None]]:
         pass
 
     @abstractmethod
     @contextmanager
-    def finalization_progress_bar(self) -> Iterator[Callable[[int, int], None]]:
+    def finalization_progress_bar(self) -> Generator[Callable[[int, int], None]]:
         pass
 
 
@@ -453,7 +453,7 @@ class Updater:
                 self.ui.confirm_update_same_version(same_version)
 
     @contextmanager
-    def _get_bootloader(self, device: TrussedBase) -> Iterator[TrussedBootloader]:
+    def _get_bootloader(self, device: TrussedBase) -> Generator[TrussedBootloader]:
         model = device.model
         if isinstance(device, TrussedDevice):
             self.ui.request_bootloader_confirmation()
