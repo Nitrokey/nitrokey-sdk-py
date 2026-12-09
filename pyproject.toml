@@ -49,9 +49,9 @@ optional = true
 
 [tool.poetry.group.dev.dependencies]
 fake-winreg = "^1.9"
-mypy = "^1.20"
+mypy = "^2.4"
 rstcheck = { version = "^6", extras = ["sphinx"] }
-ruff = "^0.14"
+ruff = "^0.17"
 sphinx = "^7"
 ty = "^1"
 types-protobuf = ">=5.26, <7"
@@ -63,7 +63,7 @@ wrapt = "<2"
 dev-dependencies = [
     # These dependencies are required for running the type checks.
     "fake-winreg >=1.9, <2",
-    "mypy >=1.20, <2",
+    "mypy >=2.4, <3",
     "ty >=1, <2",
     "types-protobuf >=5.26, <7",
     "types-requests >=2.16, <3",
