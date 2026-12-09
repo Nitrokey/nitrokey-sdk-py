@@ -74,9 +74,9 @@ class InitStatus(IntFlag):
     def __str__(self) -> str:
         if self == 0:
             return "ok"
-        errors = [error for error in InitStatus if error in self if error.name]
+        errors = [error for error in InitStatus if error in self if error.name is not None]
         value = sum(errors)
-        messages = [error.name for error in errors if error.name]
+        messages = [error.name for error in errors if error.name is not None]
         if self.value != value:
             messages.append("UNKNOWN")
         return ", ".join(messages) + " (" + hex(self.value) + ")"

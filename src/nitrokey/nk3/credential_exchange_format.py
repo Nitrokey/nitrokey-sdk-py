@@ -8,7 +8,7 @@ import uuid
 from base64 import urlsafe_b64decode, urlsafe_b64encode
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import TYPE_CHECKING, Any, List, Optional, TypeAlias, cast
+from typing import TYPE_CHECKING, Any, List, Optional, TypeAlias
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -170,25 +170,25 @@ class Item:
 
     @staticmethod
     def from_dict(item_d: dict[str, Any]) -> Item:
-        credentials = []
+        credentials: list[Credential] = []
         for cred in item_d.get("credentials", []):
             if cred["type"] == CredentialType.BASIC_AUTH:  # Check whether cred is BasicAuth
                 credentials.append(BasicAuth.from_dict(cred))
-        extensions = []
+        extensions: list[Extension] = []
         for ext in item_d.get("extensions", []):
             if ext["name"] == "nitrokey.com/SecretsAppMetadata":
                 extensions.append(SecretsAppMetadata.from_dict(ext))
         return Item(
             id=item_d["id"],
             title=item_d["title"],
-            credentials=cast(List[Credential], credentials),
+            credentials=credentials,
             creationAt=item_d.get("creationAt"),
             modifiedAt=item_d.get("modifiedAt"),
             subtitle=item_d.get("subtitle"),
             favorite=item_d.get("favorite"),
             scope=item_d.get("scope"),
             tags=item_d.get("tags"),
-            extensions=cast(List[Extension], extensions),
+            extensions=extensions,
         )
 
     @staticmethod
