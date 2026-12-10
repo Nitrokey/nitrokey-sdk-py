@@ -2,7 +2,9 @@
 
 ## Unreleased
 
--
+### Bugfixes
+
+- Fix error handling for device factory reset
 
 [All Changes](https://github.com/Nitrokey/nitrokey-sdk-py/compare/v0.5.2...HEAD)
 

@@ -366,12 +366,11 @@ class AdminApp:
     def factory_reset(self) -> bool:
         try:
             reply = self._call(AdminCommand.FACTORY_RESET, response_len=1)
-        except OSError as e:
-            if e.errno == 5:
-                self.device._logger.debug("ignoring OSError after reboot", exc_info=e)
-                return True
-            else:
-                raise e
+        except ConnectionError as e:
+            # Connection loss is expected as the full device factory reset triggers a reboot and
+            # the device does not respond during the reboot
+            self.device._logger.debug("ignoring ConnectionError after reboot", exc_info=e)
+            return True
         if reply:
             FactoryResetStatus.check(reply[0], "Failed to factory reset the device")
         return reply is not None
